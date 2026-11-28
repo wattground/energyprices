@@ -1,93 +1,85 @@
-.charts {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.sticky-preview-controls {
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
 }
 
+.sticky-preview-controls .market-head { margin-bottom: 12px; }
 .window-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 18px;
-  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: minmax(125px, .7fr) repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fff, #f8fbf7);
 }
+.window-label { align-self: center; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.window-button { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--muted); padding: 8px 9px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, color .15s, transform .15s; }
+.window-button:hover { border-color: var(--green); transform: translateY(-1px); }
+.window-button.active { border-color: var(--green); background: var(--green); color: #fff; }
+.window-name, .window-range { display: block; }
+.window-name { font-size: 12px; font-weight: 800; }
+.window-range { margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.window-button.active .window-range { color: #dceee7; }
+.window-toggle { display: none; }
 
-.window-label {
-  margin-right: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+.period-controls { display: flex; flex-wrap: wrap; align-items: start; justify-content: end; gap: 5px; flex: 0 0 auto; }
+.period-controls button { border: 1px solid var(--line); border-radius: 7px; background: #f8faf7; color: var(--muted); padding: 7px 9px; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+.period-controls button.active { border-color: var(--green); background: var(--green); color: #fff; }
+.period-controls .download-button { margin-left: 3px; border-color: var(--blue); background: #eef4fb; color: var(--blue); }
+
+.correlation-section { padding: 0 20px 20px; }
+.section-heading h2 { margin: 0; font-size: 20px; }
+.section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.correlation-layout { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 20px; margin-top: 18px; }
+.correlation-controls { padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: #f8faf7; }
+.correlation-controls h3 { margin: 0 0 12px; font-size: 14px; }
+.correlation-check { display: flex; align-items: center; gap: 8px; margin: 10px 0; color: var(--ink); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.correlation-check input { width: 16px; height: 16px; accent-color: var(--green); }
+.correlation-select { margin-top: 18px; }
+.correlation-select select { width: 100%; min-width: 0; margin-top: 2px; }
+.correlation-results { min-width: 0; }
+.correlation-table-wrap { width: 100%; overflow-x: auto; }
+.correlation-table { width: max-content; min-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+.correlation-table th, .correlation-table td { width: 124px; border: 1px solid var(--line); padding: 11px 12px; text-align: center; }
+.correlation-table th:first-child { width: 180px; }
+.correlation-table thead th, .correlation-table tbody th { background: #f8faf7; color: var(--muted); font-weight: 800; }
+.correlation-table tbody th { text-align: left; white-space: nowrap; }
+.correlation-value { color: var(--ink); font-size: 14px; font-weight: 800; }
+.correlation-blank { background: transparent; border-color: transparent !important; }
+.correlation-empty { padding: 44px 20px; border: 1px dashed var(--line); border-radius: 8px; }
+
+@media (max-width: 1050px) {
+  .window-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .window-label { grid-column: 1 / -1; }
 }
-
-.window-button {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #f8faf7;
-  color: var(--muted);
-  padding: 7px 9px;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.window-button.active {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: #fff;
-}
-
-.chart-heading:has(.period-controls) {
-  min-height: 96px;
-}
-
-.period-controls {
-  display: flex;
-  align-items: flex-start;
-  gap: 5px;
-  flex: 0 0 auto;
-}
-
-.period-controls button {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #f8faf7;
-  color: var(--muted);
-  padding: 7px 9px;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.period-controls button.active {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-
-.period-controls .download-button {
-  margin-left: 4px;
-  border-color: var(--blue);
-  background: #eef4fb;
-  color: var(--blue);
-}
-
-.legend .tb2line { background: #8b63b6; }
-.legend .average {
-  height: 0;
-  border-top: 2px dashed #899b90;
-  background: transparent;
-}
-
 @media (max-width: 580px) {
-  .window-controls { align-items: stretch; }
-  .window-label { flex-basis: 100%; }
-  .charts { grid-template-columns: 1fr; }
-  .chart-heading:has(.period-controls) { min-height: auto; }
-  .period-controls { margin-top: 6px; }
+  .sticky-preview-controls { position: sticky; top: 0; z-index: 20; margin: 0 -12px 15px; border-bottom: 1px solid var(--line); padding: 8px 12px; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); }
+  .sticky-preview-controls .market-head { gap: 7px; margin-bottom: 7px; }
+  .sticky-preview-controls .market-country { gap: 0; }
+  .sticky-preview-controls .market-country .eyebrow, .sticky-preview-controls .market-head #latestDate { display: none; }
+  .sticky-preview-controls .market-country select { min-height: 40px; font-size: 16px; }
+  .sticky-preview-controls .date-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .sticky-preview-controls .date-controls label:first-child { grid-column: 1 / -1; }
+  .sticky-preview-controls .date-controls label { font-size: 9px; }
+  .sticky-preview-controls .date-controls input, .sticky-preview-controls .date-controls button, .sticky-preview-controls .date-controls select { min-height: 38px; padding: 8px; }
+  .sticky-preview-controls .window-controls { display: block; padding: 0; border: 0; background: transparent; }
+  .sticky-preview-controls .window-label { display: none; }
+  .sticky-preview-controls .window-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 11px; font-weight: 800; text-align: left; }
+  .sticky-preview-controls .window-current { flex: 1; margin: 0 8px; overflow: hidden; color: var(--muted); font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .sticky-preview-controls .window-button { display: none; }
+  .sticky-preview-controls .window-controls.is-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .sticky-preview-controls .window-controls.is-open .window-toggle { grid-column: 1 / -1; }
+  .sticky-preview-controls .window-controls.is-open .window-button { display: block; min-height: 58px; }
+  .period-controls { justify-content: start; margin-top: 12px; }
+  .correlation-section { padding: 0 13px 16px; }
+  .correlation-layout { grid-template-columns: 1fr; gap: 12px; }
+  .correlation-table { width: 100%; min-width: 0; table-layout: fixed; font-size: 11px; }
+  .correlation-table th, .correlation-table td { width: auto; padding: 9px 5px; overflow-wrap: anywhere; }
+  .correlation-table th:first-child { width: 31%; }
+  .correlation-table thead th:not(:first-child) { white-space: normal; }
+  .correlation-value { font-size: 13px; }
 }
